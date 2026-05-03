@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Class 8 Maths Mock Test</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#eef3ff;
+    padding:20px;
+}
+
+h1,h2{
+    text-align:center;
+    color:darkblue;
+}
+
+.question{
+    background:white;
+    padding:15px;
+    margin:15px 0;
+    border-radius:10px;
+    box-shadow:0 0 5px lightgray;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    background:darkblue;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#result{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+.correct{
+    color:green;
+}
+
+.wrong{
+    color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Class 8 Maths Mock Test</h1>
+<h2>Sets, Rational Numbers & Exponents</h2>
+
+<form id="quizForm"></form>
+
+<center>
+<button type="button" onclick="submitQuiz()">
+Submit Test
+</button>
+</center>
+
+<div id="result"></div>
+
+<script>
+
+const questions = [
+
+{question:"Q1. Which symbol represents union of sets?",options:["∩","∪","=","⊂"],answer:"∪"},
+{question:"Q2. Which symbol represents intersection of sets?",options:["∩","∪","⊂","="],answer:"∩"},
+{question:"Q3. A set is a?",options:["Collection","Number","Symbol","Shape"],answer:"Collection"},
+{question:"Q4. Empty set is represented by?",options:["{}","[]","()","<>"],answer:"{}"},
+{question:"Q5. Which is a rational number?",options:["√2","π","3/5","√7"],answer:"3/5"},
+{question:"Q6. Rational numbers can be written in form?",options:["a+b","a/b","ab","a²"],answer:"a/b"},
+{question:"Q7. Which is not a rational number?",options:["2/3","5","√2","7/8"],answer:"√2"},
+{question:"Q8. Reciprocal of 5/7 is?",options:["7/5","5/7","-7/5","1"],answer:"7/5"},
+{question:"Q9. Additive inverse of 3/4 is?",options:["-3/4","3/4","4/3","0"],answer:"-3/4"},
+{question:"Q10. 2³ equals?",options:["6","8","9","12"],answer:"8"},
+
+{question:"Q11. 5² equals?",options:["10","20","25","15"],answer:"25"},
+{question:"Q12. 10⁰ equals?",options:["0","1","10","100"],answer:"1"},
+{question:"Q13. 2⁴ equals?",options:["8","12","16","20"],answer:"16"},
+{question:"Q14. Exponent in 3⁴ is?",options:["3","4","7","12"],answer:"4"},
+{question:"Q15. Base in 5² is?",options:["2","5","10","25"],answer:"5"},
+{question:"Q16. (-2)³ equals?",options:["8","-8","6","-6"],answer:"-8"},
+{question:"Q17. Which is a finite set?",options:["Natural numbers","Whole numbers","Months in a year","Integers"],answer:"Months in a year"},
+{question:"Q18. Which set contains 0?",options:["Natural numbers","Whole numbers","Odd numbers","Prime numbers"],answer:"Whole numbers"},
+{question:"Q19. 3/4 + 1/4 =",options:["1","2","3/8","4/8"],answer:"1"},
+{question:"Q20. 5/6 - 1/6 =",options:["1","4/6","2/6","3/6"],answer:"4/6"},
+
+{question:"Q21. 2 × 3² =",options:["12","18","9","6"],answer:"18"},
+{question:"Q22. Cube of 4 is?",options:["8","12","16","64"],answer:"64"},
+{question:"Q23. Square root of 49 is?",options:["6","7","8","9"],answer:"7"},
+{question:"Q24. Which is a prime number?",options:["4","6","9","11"],answer:"11"},
+{question:"Q25. Which set is infinite?",options:["Days in week","Letters in alphabet","Natural numbers","Months"],answer:"Natural numbers"},
+{question:"Q26. 7/8 + 1/8 =",options:["1","8/16","7/16","2"],answer:"1"},
+{question:"Q27. 2⁵ equals?",options:["16","32","64","25"],answer:"32"},
+{question:"Q28. 9² equals?",options:["18","27","81","72"],answer:"81"},
+{question:"Q29. Product of reciprocal numbers is?",options:["0","1","2","Same number"],answer:"1"},
+{question:"Q30. 1/2 × 4 =",options:["1","2","4","8"],answer:"2"},
+
+{question:"Q31. 3⁰ equals?",options:["0","1","3","9"],answer:"1"},
+{question:"Q32. 4³ equals?",options:["12","16","64","32"],answer:"64"},
+{question:"Q33. Which is not an integer?",options:["-5","0","8","2/3"],answer:"2/3"},
+{question:"Q34. 6² equals?",options:["12","18","36","24"],answer:"36"},
+{question:"Q35. 1 is called?",options:["Prime","Composite","Neither","Even"],answer:"Neither"},
+{question:"Q36. Rational numbers are closed under?",options:["Addition","Subtraction","Multiplication","All"],answer:"All"},
+{question:"Q37. 2/5 + 3/5 =",options:["1","5/10","6/5","2/10"],answer:"1"},
+{question:"Q38. Reciprocal of 9 is?",options:["1/9","9","-9","0"],answer:"1/9"},
+{question:"Q39. 7² equals?",options:["14","21","49","28"],answer:"49"},
+{question:"Q40. (-3)² equals?",options:["9","-9","6","-6"],answer:"9"},
+
+{question:"Q41. 8³ equals?",options:["64","128","256","512"],answer:"512"},
+{question:"Q42. Which is a whole number?",options:["-2","3/4","0","√2"],answer:"0"},
+{question:"Q43. 3/7 × 7 =",options:["1","3","7","21"],answer:"3"},
+{question:"Q44. 5³ equals?",options:["25","75","125","100"],answer:"125"},
+{question:"Q45. 100⁰ equals?",options:["0","1","100","1000"],answer:"1"},
+{question:"Q46. Which is an irrational number?",options:["1/2","3","√5","7/9"],answer:"√5"},
+{question:"Q47. 4² equals?",options:["8","12","16","24"],answer:"16"},
+{question:"Q48. The reciprocal of 1 is?",options:["0","1","-1","Undefined"],answer:"1"},
+{question:"Q49. 10² equals?",options:["20","50","100","200"],answer:"100"},
+{question:"Q50. Which is an even number?",options:["3","5","8","9"],answer:"8"},
+
+{question:"Q51. 12² equals?",options:["24","48","144","122"],answer:"144"},
+{question:"Q52. 15/5 =",options:["2","3","5","10"],answer:"3"},
+{question:"Q53. Which is a composite number?",options:["2","3","5","9"],answer:"9"},
+{question:"Q54. 9³ equals?",options:["81","243","729","512"],answer:"729"},
+{question:"Q55. Which operation is not closed for rational numbers?",options:["Addition","Subtraction","Division by 0","Multiplication"],answer:"Division by 0"},
+{question:"Q56. 11² equals?",options:["22","33","121","111"],answer:"121"},
+{question:"Q57. 2 × 2 × 2 × 2 =",options:["8","12","16","24"],answer:"16"},
+{question:"Q58. 3³ equals?",options:["9","18","27","81"],answer:"27"},
+{question:"Q59. The smallest whole number is?",options:["1","0","-1","2"],answer:"0"},
+{question:"Q60. 14² equals?",options:["28","98","196","144"],answer:"196"},
+
+{question:"Q61. Which is an odd number?",options:["2","4","7","8"],answer:"7"},
+{question:"Q62. 16² equals?",options:["64","128","256","512"],answer:"256"},
+{question:"Q63. Reciprocal of 2/9 is?",options:["9/2","2/9","-9/2","1"],answer:"9/2"},
+{question:"Q64. 13² equals?",options:["26","39","169","196"],answer:"169"},
+{question:"Q65. Which is a natural number?",options:["0","-1","5","1/2"],answer:"5"},
+{question:"Q66. 6³ equals?",options:["36","108","216","512"],answer:"216"},
+{question:"Q67. 1/3 + 2/3 =",options:["1","2","3","1/3"],answer:"1"},
+{question:"Q68. (-5)² equals?",options:["25","-25","10","-10"],answer:"25"},
+{question:"Q69. 20² equals?",options:["200","400","40","100"],answer:"400"},
+{question:"Q70. The square of 15 is?",options:["125","225","325","425"],answer:"225"}
+
+];
+
+const quizForm = document.getElementById("quizForm");
+
+questions.forEach((q,index)=>{
+
+let div = document.createElement("div");
+
+div.classList.add("question");
+
+let html = `<p><b>${q.question}</b></p>`;
+
+q.options.forEach(option=>{
+
+html += `
+<label>
+<input type="radio"
+name="q${index}"
+value="${option}">
+${option}
+</label><br>
+`;
+
+});
+
+div.innerHTML = html;
+
+quizForm.appendChild(div);
+
+});
+
+function submitQuiz(){
+
+let score = 0;
+let mistakes = "";
+
+questions.forEach((q,index)=>{
+
+let selected =
+document.querySelector(
+`input[name="q${index}"]:checked`
+);
+
+if(selected){
+
+if(selected.value === q.answer){
+
+score++;
+
+}
+
+else{
+
+mistakes += `
+<p class="wrong">
+
+Q${index+1}: Your Answer =
+${selected.value}
+
+<br>
+
+Correct Answer =
+${q.answer}
+
+</p>
+`;
+
+}
+
+}
+
+else{
+
+mistakes += `
+<p class="wrong">
+
+Q${index+1}: Not Attempted
+
+<br>
+
+Correct Answer =
+${q.answer}
+
+</p>
+`;
+
+}
+
+});
+
+let percent =
+((score/questions.length)*100).toFixed(2);
+
+document.getElementById("result").innerHTML = `
+
+<h2 class="correct">
+Test Result
+</h2>
+
+<p>
+<b>Marks:</b>
+${score} out of ${questions.length}
+</p>
+
+<p>
+<b>Percentage:</b>
+${percent}%
+</p>
+
+<h3>Mistakes:</h3>
+
+${mistakes}
+
+`;
+
+window.scrollTo(
+0,
+document.body.scrollHeight
+);
+
+}
+
+</script>
+
+</body>
+</html>
